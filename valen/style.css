@@ -1,0 +1,1192 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES (Tyler the Creator / Flower Boy Theme)
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --color-bg: #fffcf2;          /* Cozy Warm Cream */
+    --color-card-bg: #fffbeb;     /* Light Amber-Cream */
+    --color-primary: #f59e0b;     /* Amber / Sun Gold */
+    --color-primary-hover: #d97706;
+    --color-yellow-light: #fef3c7; /* Light Warm Yellow */
+    --color-yellow-dark: #b45309;  /* Dark Honey / Mustard */
+    --color-brown-dark: #451a03;   /* Chocolate Brown (for highly readable text) */
+    --color-brown-medium: #78350f; /* Warm Terracotta-Brown */
+    --color-accent: #f97316;       /* Sweet Orange */
+    --color-sky-blue: #e0f2fe;     /* Soft Sky blue accent */
+
+    /* Typography */
+    --font-heading: 'Fraunces', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+    /* Shadow / Effects */
+    --shadow-sm: 0 4px 6px -1px rgba(120, 53, 15, 0.05), 0 2px 4px -1px rgba(120, 53, 15, 0.03);
+    --shadow-md: 0 10px 15px -3px rgba(120, 53, 15, 0.08), 0 4px 6px -2px rgba(120, 53, 15, 0.04);
+    --shadow-lg: 0 20px 25px -5px rgba(120, 53, 15, 0.12), 0 10px 10px -5px rgba(120, 53, 15, 0.04);
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-linear: all 0.2s linear;
+}
+
+/* ==========================================================================
+   RESET & GLOBAL STYLES
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-brown-dark);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-yellow-dark);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-hover);
+}
+
+/* Vignette and background ambiance */
+.bg-vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(254, 243, 199, 0.4) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Floating particles container */
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Floating Particle Styles */
+.particle-flower, .particle-bee {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+    animation: floatParticle 8s linear infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(105vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(var(--drift)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   PRELOADER & INTRO SCREEN
+   ========================================================================== */
+.preloader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.preloader-content {
+    text-align: center;
+    max-width: 500px;
+    padding: 2rem;
+}
+
+.preloader-bee-wrapper {
+    font-size: 3.5rem;
+    animation: hoverBee 2s ease-in-out infinite alternate;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+@keyframes hoverBee {
+    0% { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-15px) rotate(10deg); }
+}
+
+.preloader-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--color-brown-dark);
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.preloader-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-brown-medium);
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-brown-dark);
+    border: 2px solid var(--color-brown-dark);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.8rem 2.2rem;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--color-brown-dark);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-yellow-light);
+}
+
+.btn-primary:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--color-brown-dark);
+}
+
+/* ==========================================================================
+   APP CONTAINER & HEADER
+   ========================================================================== */
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInDown 1s ease;
+}
+
+.bee-badge {
+    display: inline-block;
+    background: var(--color-yellow-light);
+    border: 1.5px solid var(--color-brown-medium);
+    color: var(--color-brown-medium);
+    padding: 0.3rem 1rem;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    color: var(--color-brown-dark);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--color-brown-medium);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   COMMON COMPONENT: CARDS
+   ========================================================================== */
+.card {
+    background-color: var(--color-card-bg);
+    border: 2px solid var(--color-brown-dark);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--color-brown-dark);
+    padding: 2.5rem;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.card-tag {
+    position: absolute;
+    top: -14px;
+    left: 24px;
+    background: var(--color-brown-dark);
+    color: var(--color-yellow-light);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   LAYOUT GRID
+   ========================================================================== */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+@media (min-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+}
+
+/* ==========================================================================
+   LEFT SIDE: VINYL TOCA-DISCOS PLAYER
+   ========================================================================== */
+.section-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Vinyl Turntable Base */
+.vinyl-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.turntable-base {
+    width: 320px;
+    height: 320px;
+    background: #eab308; /* Gold vinyl base */
+    border: 4px solid var(--color-brown-dark);
+    border-radius: 28px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 8px 8px 0 var(--color-brown-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.platter {
+    width: 270px;
+    height: 270px;
+    background: #ca8a04;
+    border: 3px dashed var(--color-brown-dark);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.vinyl-record-wrap {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    z-index: 5;
+}
+
+.vinyl-record {
+    width: 100%;
+    height: 100%;
+    background: #111; /* Classic vinyl black */
+    border-radius: 50%;
+    border: 2px solid var(--color-brown-dark);
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.8s cubic-bezier(0.1, 0.8, 0.2, 1);
+    transform: rotate(0deg);
+}
+
+.vinyl-grooves {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border-radius: 50%;
+    border: 1px double #222;
+    background: radial-gradient(circle, transparent 30%, rgba(255,255,255,0.02) 40%, transparent 42%, rgba(255,255,255,0.02) 60%, transparent 62%);
+}
+
+.vinyl-record::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    right: 25px;
+    bottom: 25px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.vinyl-label {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    border: 3px solid var(--color-brown-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vinyl-center-hole {
+    width: 14px;
+    height: 14px;
+    background: var(--color-bg);
+    border: 2px solid var(--color-brown-dark);
+    border-radius: 50%;
+    z-index: 10;
+}
+
+/* Vinyl Spinning animation */
+.vinyl-record.spinning {
+    animation: spinVinyl 3s linear infinite;
+}
+
+@keyframes spinVinyl {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Tonearm styling */
+.tonearm-container {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 90px;
+    height: 180px;
+    z-index: 10;
+    transform-origin: 50px 30px;
+    transform: rotate(-35deg); /* Off record position */
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.tonearm-container.playing {
+    transform: rotate(10deg); /* On record position */
+}
+
+.tonearm {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(2px 4px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* Controls & Visualizer */
+.player-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.song-info {
+    flex-grow: 1;
+}
+
+.song-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.song-artist {
+    font-size: 0.9rem;
+    color: var(--color-brown-medium);
+}
+
+.btn-play-pause {
+    background: var(--color-primary);
+    border: 2.5px solid var(--color-brown-dark);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--color-brown-dark);
+    box-shadow: 0 4px 0 var(--color-brown-dark);
+    transition: transform 0.1s, box-shadow 0.1s;
+    outline: none;
+}
+
+.btn-play-pause:hover {
+    background: var(--color-yellow-light);
+}
+
+.btn-play-pause:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--color-brown-dark);
+}
+
+.btn-play-pause svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Audio Visualizer */
+.visualizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 32px;
+    width: 60px;
+}
+
+.visualizer .bar {
+    width: 4px;
+    background-color: var(--color-brown-medium);
+    border-radius: 2px;
+    height: 3px;
+    transition: height 0.1s ease;
+}
+
+.visualizer.active .bar {
+    animation: visualize 1.2s ease infinite alternate;
+}
+
+.visualizer.active .bar:nth-child(1) { animation-delay: 0.1s; }
+.visualizer.active .bar:nth-child(2) { animation-delay: 0.4s; }
+.visualizer.active .bar:nth-child(3) { animation-delay: 0.2s; }
+.visualizer.active .bar:nth-child(4) { animation-delay: 0.6s; }
+.visualizer.active .bar:nth-child(5) { animation-delay: 0.3s; }
+.visualizer.active .bar:nth-child(6) { animation-delay: 0.5s; }
+.visualizer.active .bar:nth-child(7) { animation-delay: 0.1s; }
+.visualizer.active .bar:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes visualize {
+    0% { height: 4px; }
+    100% { height: 28px; }
+}
+
+/* Lyrics Display Box */
+.lyrics-wrapper {
+    width: 100%;
+    background: rgba(254, 243, 199, 0.4);
+    border: 1.5px dashed var(--color-brown-medium);
+    border-radius: 16px;
+    padding: 1.2rem;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.lyrics-container {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lyric-line {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-brown-medium);
+    opacity: 0.4;
+    transition: all 0.4s ease;
+    transform: scale(0.9);
+    margin: 6px 0;
+    min-height: 24px;
+}
+
+.lyric-line.active {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-brown-dark);
+    opacity: 1;
+    transform: scale(1);
+}
+
+.placeholder-line {
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   RIGHT SIDE: THE INTERACTIVE ENVELOPE / LOVE LETTER
+   ========================================================================== */
+.section-letter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    margin-top: 120px; /* Space for letter to slide upwards */
+    cursor: pointer;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #fcd34d;
+    border: 3px solid var(--color-brown-dark);
+    border-radius: 12px;
+    box-shadow: 8px 8px 0 var(--color-brown-dark);
+    overflow: hidden; /* KEY FIX: clips the letter inside the envelope body */
+}
+
+/* Flap top triangle */
+.envelope-top-flap {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: calc(100% + 4px);
+    height: 110px;
+    background-color: #fbbf24;
+    border: 3px solid var(--color-brown-dark);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top center;
+    transition: transform 0.6s ease;
+    z-index: 20;
+}
+
+/* Back of envelope (bottom triangle) */
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #f59e0b;
+    border-radius: 9px;
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* Front inner lining layer */
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #d97706;
+    border-radius: 9px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Wax Seal */
+.wax-seal {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    bottom: 90px;
+    left: calc(50% - 28px);
+    z-index: 25;
+    color: var(--color-brown-medium);
+    transition: var(--transition-smooth);
+    filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.15));
+}
+
+.wax-seal:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* The Love Letter Paper sheet - INSIDE the envelope, clipped by overflow:hidden */
+.love-letter {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    right: 15px;
+    bottom: 10px;
+    z-index: 5;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.4s ease;
+    pointer-events: none;
+    opacity: 0; /* Hidden inside envelope when closed */
+}
+
+.letter-paper {
+    width: 100%;
+    height: 100%;
+    background: #fffdf5;
+    border: 2px solid var(--color-brown-dark);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    overflow-y: auto;
+    font-family: var(--font-body);
+}
+
+/* Typography of the letter */
+.letter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px dashed var(--color-yellow-light);
+    padding-bottom: 4px;
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--color-brown-medium);
+    font-weight: 700;
+}
+
+.letter-body {
+    font-size: 0.82rem;
+    color: var(--color-brown-dark);
+    line-height: 1.5;
+}
+
+.letter-body p {
+    margin-bottom: 0.6rem;
+}
+
+.letter-body .salutation {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+}
+
+.letter-body .sign-off {
+    text-align: right;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.letter-body .signature {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 800;
+    font-style: normal;
+}
+
+/* ======= ENVELOPE OPEN STATE ======= */
+
+/* When open: remove overflow clip so letter can fly out */
+.envelope-wrapper.open .envelope {
+    overflow: visible;
+}
+
+.envelope-wrapper.open .envelope-top-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .wax-seal {
+    opacity: 0;
+    transform: scale(0.5) rotate(-20deg);
+    pointer-events: none;
+}
+
+.envelope-wrapper.open .love-letter {
+    transform: translateY(-160px) scale(1.06);
+    height: 300px;
+    z-index: 30;
+    pointer-events: auto;
+    box-shadow: 0 10px 25px rgba(120, 53, 15, 0.15);
+    opacity: 1;
+}
+
+.letter-tip {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-brown-medium);
+    opacity: 0.8;
+    animation: flashTip 2s infinite alternate;
+}
+
+@keyframes flashTip {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* ==========================================================================
+   SUNFLOWER INTERACTIVE SECTION (BEM-ME-QUER)
+   ========================================================================== */
+.section-sunflower {
+    margin-top: 1rem;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.section-desc {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--color-brown-medium);
+    margin-bottom: 3rem;
+}
+
+.sunflower-game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .sunflower-game-container {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 5rem;
+    }
+}
+
+/* Sunflower Graphic CSS */
+.sunflower-wrap {
+    position: relative;
+    width: 260px;
+    height: 340px;
+    display: flex;
+    justify-content: center;
+}
+
+.sunflower {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.sunflower-stem {
+    position: absolute;
+    bottom: -140px;
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 140px;
+    background: #65a30d; /* Green stem */
+    border: 2.5px solid var(--color-brown-dark);
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.sunflower-leaf {
+    position: absolute;
+    width: 44px;
+    height: 24px;
+    background: #4d7c0f;
+    border: 2.5px solid var(--color-brown-dark);
+    border-radius: 50% 50% 0 0;
+    z-index: 2;
+}
+
+.leaf-left {
+    bottom: -80px;
+    left: 48px;
+    transform: rotate(-30deg) scaleX(-1);
+    transform-origin: right bottom;
+}
+
+.leaf-right {
+    bottom: -100px;
+    right: 48px;
+    transform: rotate(30deg);
+    transform-origin: left bottom;
+}
+
+/* Central brown seed disk */
+.sunflower-center {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 100px;
+    height: 100px;
+    background: #451a03; /* Seed disk */
+    border: 3.5px solid var(--color-brown-dark);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: visible;
+}
+
+.center-heart {
+    font-size: 2.2rem;
+    animation: pulseHeart 1s infinite alternate;
+    user-select: none;
+    transition: transform 0.3s ease;
+}
+
+@keyframes pulseHeart {
+    0% { transform: scale(0.9); }
+    100% { transform: scale(1.15); }
+}
+
+/* Final Bubble message inside the flower center */
+.final-msg-bubble {
+    position: absolute;
+    width: 190px;
+    background: var(--color-yellow-light);
+    border: 2.5px solid var(--color-brown-dark);
+    border-radius: 16px;
+    padding: 0.8rem;
+    text-align: center;
+    z-index: 20;
+    top: -90px;
+    left: calc(50% - 95px);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.7) translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+.final-msg-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: calc(50% - 10px);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: var(--color-brown-dark) transparent;
+    display: block;
+    width: 0;
+}
+
+.final-msg-bubble h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--color-yellow-dark);
+    margin-bottom: 4px;
+}
+
+.final-msg-bubble p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.sunflower-center.win .final-msg-bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0);
+}
+
+/* Petals rendering */
+.petals-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Indivdual Petal Styling */
+.petal {
+    position: absolute;
+    top: 30px;
+    left: 82px; /* Center alignment math based on 200px parent */
+    width: 36px;
+    height: 85px;
+    background: #fbbf24; /* Warm yellow petal */
+    border: 2px solid var(--color-brown-dark);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin: 18px 70px; /* Rotate around the core center */
+    cursor: pointer;
+    pointer-events: auto; /* Re-enable clicks */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    box-shadow: inset -2px -5px 10px rgba(0,0,0,0.05);
+}
+
+.petal:hover {
+    background: #f59e0b;
+    transform: scale(1.05) rotate(var(--rot));
+}
+
+/* Petal plucked animation */
+.petal.plucked {
+    animation: pluckPetal 1.2s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    pointer-events: none;
+}
+
+@keyframes pluckPetal {
+    0% {
+        transform: rotate(var(--rot)) translateY(0) scale(1);
+        opacity: 1;
+    }
+    30% {
+        transform: rotate(calc(var(--rot) + 15deg)) translateY(10px) scale(0.95);
+        opacity: 0.9;
+    }
+    100% {
+        transform: rotate(calc(var(--rot) - 45deg)) translateY(180px) translateX(var(--drift-x)) scale(0.6);
+        opacity: 0;
+    }
+}
+
+/* Message Box Display */
+.petal-message-box {
+    width: 100%;
+    max-width: 340px;
+    min-height: 120px;
+    background: var(--color-card-bg);
+    border: 2px dashed var(--color-brown-medium);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+}
+
+.petal-message-box p {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    animation: fadeInText 0.4s ease;
+    color: var(--color-brown-dark);
+}
+
+.petal-message-box p.msg-placeholder {
+    font-style: italic;
+    opacity: 0.5;
+    font-weight: 500;
+}
+
+@keyframes fadeInText {
+    0% { opacity: 0; transform: translateY(5px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   POLAROID MEMORY GALLERY SECTION
+   ========================================================================== */
+.section-gallery {
+    margin-bottom: 5rem;
+}
+
+.gallery-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 0.3rem;
+}
+
+.gallery-subtitle {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--color-brown-medium);
+    margin-bottom: 3.5rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    justify-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (min-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* Polaroid Card styling */
+.polaroid-card {
+    background: #fffdf9;
+    border: 2px solid var(--color-brown-dark);
+    padding: 12px 12px 20px 12px;
+    width: 250px;
+    box-shadow: 5px 5px 0 var(--color-brown-dark);
+    transform: rotate(var(--rot));
+    transition: var(--transition-smooth);
+}
+
+.polaroid-card:hover {
+    transform: scale(1.08) rotate(0deg) translateY(-8px);
+    box-shadow: 10px 10px 0 var(--color-brown-dark);
+    z-index: 15;
+}
+
+.polaroid-img-wrap {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 2px solid var(--color-brown-dark);
+    background-color: var(--color-yellow-light);
+}
+
+.polaroid-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.05) contrast(0.95);
+    transition: transform 0.6s ease;
+}
+
+.polaroid-card:hover .polaroid-img-wrap img {
+    transform: scale(1.05);
+}
+
+.polaroid-caption {
+    margin-top: 12px;
+    font-family: var(--font-heading);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.polaroid-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-brown-dark);
+}
+
+.polaroid-date {
+    font-size: 0.7rem;
+    color: var(--color-brown-medium);
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.footer {
+    text-align: center;
+    border-top: 2px dashed var(--color-yellow-light);
+    padding-top: 2.5rem;
+    margin-top: 2rem;
+}
+
+.footer p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-brown-medium);
+}
+
+.footer .copyright {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   PLAYLIST SELECTOR STYLES
+   ========================================================================== */
+.playlist-selector-wrapper {
+    margin-bottom: 0.6rem;
+}
+
+.playlist-selector {
+    width: 100%;
+    max-width: 200px;
+    background-color: #fffdf5;
+    border: 2px solid var(--color-brown-dark);
+    color: var(--color-brown-dark);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 var(--color-brown-dark);
+    outline: none;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.playlist-selector:hover {
+    background-color: var(--color-yellow-light);
+}
+
+.playlist-selector:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--color-brown-dark);
+}
+
+/* ==========================================================================
+   UTILITY & ANIMATION CLASSES
+   ========================================================================== */
+.hidden-player-container {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade out loader helper */
+.preloader-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}

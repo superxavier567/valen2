@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Valen 💛</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader / Intro Screen -->
+    <div id="preloader" class="preloader-overlay">
+        <div class="preloader-content">
+            <div class="preloader-bee-wrapper">
+                <span class="preloader-bee">🐝</span>
+            </div>
+            <h1 class="preloader-title">"You live in my dream state..."</h1>
+            <p class="preloader-subtitle">Preparei um cantinho especial para você. Dá o play pra entrar no sonho.</p>
+            <button id="btn-enter" class="btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                Dar o Play 💛
+            </button>
+        </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <div class="bg-vignette"></div>
+    <div id="particles-container"></div>
+
+    <!-- Main Container -->
+    <main class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="bee-badge">
+                <span>🐝 FLOWER BOY RADIO</span>
+            </div>
+            <h1 class="title">Para a Valen 💛</h1>
+            <p class="subtitle">Um espaço feito especialmente pra você, que deixa a vida muito mais amarela.</p>
+        </header>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Left Side: Music Player & Lyric Sync -->
+            <section class="section-player card">
+                <div class="card-tag">TOCA-DISCOS</div>
+                
+                <div class="vinyl-container">
+                    <div class="turntable-base">
+                        <div class="platter"></div>
+                        <div class="vinyl-record-wrap">
+                            <div class="vinyl-record" id="vinyl-disc">
+                                <div class="vinyl-grooves"></div>
+                                <div class="vinyl-label" style="background-image: url('assets/flower_boy_cover.jpg');">
+                                    <div class="vinyl-center-hole"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Tonearm -->
+                        <div class="tonearm-container" id="tonearm">
+                            <svg class="tonearm" viewBox="0 0 100 200" fill="none">
+                                <!-- Pivot base -->
+                                <circle cx="50" cy="30" r="15" fill="#78350f" />
+                                <circle cx="50" cy="30" r="8" fill="#b45309" />
+                                <!-- Arm weight -->
+                                <rect x="42" y="5" width="16" height="15" rx="3" fill="#451a03" />
+                                <!-- Arm metal rod -->
+                                <path d="M50 30 Q50 120 75 140" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Cartridge headshell -->
+                                <rect x="70" y="135" width="12" height="25" rx="2" transform="rotate(-15 70 135)" fill="#451a03" />
+                                <circle cx="76" cy="148" r="3" fill="#f59e0b" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player Controls -->
+                <div class="player-controls">
+                    <div class="song-info">
+                        <div class="playlist-selector-wrapper">
+                            <select id="playlist-selector" class="playlist-selector" aria-label="Selecione a música">
+                                <!-- Carregado via JavaScript -->
+                            </select>
+                        </div>
+                        <h3 class="song-title" id="song-title">See You Again</h3>
+                        <p class="song-artist" id="song-artist">Tyler, The Creator feat. Kali Uchis</p>
+                    </div>
+                    
+                    <button class="btn-play-pause" id="btn-play-pause" aria-label="Reproduzir ou pausar música">
+                        <!-- Play Icon -->
+                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <!-- Pause Icon -->
+                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+
+                    <div class="visualizer" id="visualizer">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+
+                <!-- Lyrics Sync -->
+                <div class="lyrics-wrapper">
+                    <div class="lyrics-container" id="lyrics-container">
+                        <!-- Lyrics lines will be loaded here via JS -->
+                        <p class="lyric-line placeholder-line">Clique em "Play" para carregar as letras...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Love Letter -->
+            <section class="section-letter">
+                <div class="envelope-wrapper" id="envelope-wrapper">
+                    <div class="envelope" id="envelope">
+                        <div class="envelope-front"></div>
+                        
+                        <!-- Card/Letter inside (placed before back and flap for correct DOM layering) -->
+                        <div class="love-letter" id="love-letter">
+                            <div class="letter-paper">
+                                <div class="letter-header">
+                                    <span class="letter-date"></span>
+                                    <span class="letter-stamp">🌻</span>
+                                </div>
+                                <div class="letter-body">
+                                    <p class="salutation">oi valen,</p>
+                                    <p>sei lá, eu tava pensando em você (pra variar kkk) e decidi fazer isso aqui pra tentar te mostrar o quanto você é especial pra mim.</p>
+                                    <p>desde que a gente começou a se falar mais, meus dias ficaram muito mais amarelos — e você sabe que amarelo é a melhor cor do mundo. sério, você tem essa energia leve que ilumina tudo em volta.</p>
+                                    <p>toda vez que ouço tyler, principalmente <em>see you again</em>, lembro de você. <em>"you live in my dream state"</em> faz todo sentido, porque parece que você tá na minha cabeça o tempo todo.</p>
+                                    <p>espero que você goste desse cantinho que fiz pra você. você é incrível, valen. de verdade.</p>
+                                    <p class="sign-off">com carinho, <br><span class="signature">do seu fã nº 1 💛</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="envelope-back"></div>
+                        <div class="envelope-top-flap" id="envelope-flap"></div>
+                        
+                        <!-- Wax Seal -->
+                        <div class="wax-seal" id="wax-seal">
+                            <svg viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 15 C30 15 20 30 20 45 C20 65 50 85 50 85 C50 85 80 65 80 45 C80 30 70 15 50 15 Z" fill="#b45309" />
+                                <circle cx="50" cy="45" r="15" fill="#f59e0b" opacity="0.3"/>
+                                <!-- Bee inside seal -->
+                                <path d="M45 42 Q50 38 55 42 Q57 47 50 50 Q43 47 45 42 Z" fill="#fef08a" />
+                                <path d="M48 42 L52 42 M47 45 L53 45 M49 48 L51 48" stroke="#78350f" stroke-width="1.5" />
+                                <path d="M45 40 Q40 35 44 42 Q40 45 45 42 Z" fill="#e0f2fe" opacity="0.8" />
+                                <path d="M55 40 Q60 35 56 42 Q60 45 55 42 Z" fill="#e0f2fe" opacity="0.8" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="letter-tip">
+                    <p>✨ Clique no selo de abelha para abrir o envelope</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Interactive Sunflower Section -->
+        <section class="section-sunflower card">
+            <div class="card-tag">JARDIM DA VALEN</div>
+            <h2 class="section-title">O Girassol do Bem-Me-Quer 🌻</h2>
+            <p class="section-desc">Clique nas pétalas do girassol para tirar uma por uma e descobrir mensagens especiais...</p>
+            
+            <div class="sunflower-game-container">
+                <div class="sunflower-wrap">
+                    <div class="sunflower" id="sunflower">
+                        <!-- Stem and leaves -->
+                        <div class="sunflower-stem"></div>
+                        <div class="sunflower-leaf leaf-left"></div>
+                        <div class="sunflower-leaf leaf-right"></div>
+                        <!-- Center center of flower -->
+                        <div class="sunflower-center" id="sunflower-center">
+                            <span class="center-heart">💛</span>
+                            <div class="final-msg-bubble" id="final-message">
+                                <h3>Você é tudo!</h3>
+                                <p>Você faz meu coração errar as batidas. Pra sempre, Valen! 💛</p>
+                            </div>
+                        </div>
+                        <!-- Petals (generated via JS for flexibility, but template structure is here) -->
+                        <div class="petals-container" id="petals-container">
+                            <!-- JS will inject 8-10 petals here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text display for active petal message -->
+                <div class="petal-message-box" id="petal-message-box">
+                    <p class="msg-placeholder">Aperte em qualquer pétala...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Polaroid Memory Gallery -->
+        <section class="section-gallery">
+            <h2 class="gallery-title">Nosso Dream State 💭</h2>
+            <p class="gallery-subtitle">Alguns flashes do que me lembra você</p>
+            
+            <div class="gallery-grid">
+                <!-- Polaroid 1: Flower Boy Album Cover -->
+                <div class="polaroid-card animate-polaroid" style="--rot: -3deg;">
+                    <div class="polaroid-img-wrap">
+                        <img src="assets/flower_boy_cover.jpg" alt="Flower Boy Album Cover">
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="polaroid-text">you live in my dream state... 🐝</p>
+                        <span class="polaroid-date">flower boy</span>
+                    </div>
+                </div>
+
+                <!-- Polaroid 2: Sunflower Field -->
+                <div class="polaroid-card animate-polaroid" style="--rot: 2deg;">
+                    <div class="polaroid-img-wrap">
+                        <img src="assets/polaroid_sunflower.png" alt="Campo de girassóis ao pôr do sol">
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="polaroid-text">a cor mais bonita 💛</p>
+                        <span class="polaroid-date">see you again</span>
+                    </div>
+                </div>
+
+                <!-- Polaroid 3: Golden Sky -->
+                <div class="polaroid-card animate-polaroid" style="--rot: -1.5deg;">
+                    <div class="polaroid-img-wrap">
+                        <img src="assets/polaroid_sky.png" alt="Céu dourado ao pôr do sol">
+                    </div>
+                    <div class="polaroid-caption">
+                        <p class="polaroid-text">seu céu favorito 🌅</p>
+                        <span class="polaroid-date">pra você</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Criado com amor e muitas referências ao Tyler, The Creator 🐝🌻</p>
+            <p class="copyright">&copy; 2026 • Pra menina que ama amarelo.</p>
+        </footer>
+    </main>
+
+    <!-- Hidden YouTube Player Iframe Container -->
+    <div class="hidden-player-container">
+        <div id="yt-player"></div>
+    </div>
+
+    <!-- Local audio element -->
+    <audio id="local-audio" preload="auto"></audio>
+
+    <!-- YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Playlist data -->
+    <script src="playlist.js"></script>
+    <!-- Main JS -->
+    <script src="script.js"></script>
+</body>
+</html>
